@@ -23,6 +23,12 @@ KEYWORDS = [
 RSS_URLS = [
     "https://www.cls.cn/rss",
     "https://www.kingkelab.com/rss"
+    "https://www.stcn.com/rss/feed",
+    "https://www.cnstock.com/rss/feed",
+    "https://finance.eastmoney.com/a/rss.xml",
+    # 下面海外源，先注释掉，测试稳定后再打开
+    # "https://www.trendforce.com/rss/rss.xml",
+    # "https://www.digitimes.com/news/rss.xml"
 ]
 # ==========================
 
