@@ -1,0 +1,26 @@
+name: 存储异动提醒 + 收盘简报
+on:
+  schedule:
+    - cron: '*/10 * * * 1-5' # 工作日每10分钟扫描一次RSS，抓新增新闻
+  workflow_dispatch:
+
+jobs:
+  bot_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+      - name: 安装依赖
+        run: pip install feedparser requests
+      - name: 运行机器人脚本
+        env:
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          WECOM_WEBHOOK: ${{ secrets.WECOM_WEBHOOK }}
+        run: python storage_news_bot.py
+      - name: 提交新闻记录（保存已推送新闻id，去重）
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add record.txt
+          git commit -m "auto update record" || echo "no change"
+          git push
