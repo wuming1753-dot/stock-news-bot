@@ -1,0 +1,20 @@
+name: 存储定时简报
+on:
+  schedule:
+    - cron: '25 0 * * 1-5'   # 北京时间 08:25
+    - cron: '35 3 * * 1-5'   # 北京时间 11:35
+    - cron: '40 7 * * 1-5'   # 北京时间 15:40
+  workflow_dispatch:
+
+jobs:
+  brief_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+      - name: 安装python依赖
+        run: pip install feedparser requests
+      - name: 执行定时简报脚本
+        env:
+          BRIEF_PUSHPLUS_TOKEN: ${{ secrets.BRIEF_PUSHPLUS_TOKEN }}
+        run: python storage_daily_brief.py
