@@ -1,20 +1,25 @@
 name: 存储定时简报
+
 on:
   schedule:
-    - cron: '25 0 * * 1-5'   # 北京时间 08:25
-    - cron: '35 3 * * 1-5'   # 北京时间 11:35
-    - cron: '40 7 * * 1-5'   # 北京时间 15:40
-  workflow_dispatch:
+    # GitHub 的 cron 用 UTC，北京时间 = UTC+8
+    - cron: '25 0 * * 1-5'   # 08:25 早报
+    - cron: '35 3 * * 1-5'   # 11:35 午间
+    - cron: '40 7 * * 1-5'   # 15:40 收盘前
+  workflow_dispatch:          # 支持手动点按钮测试
 
 jobs:
-  brief_job:
+  brief:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: 拉取代码
         uses: actions/checkout@v4
-      - name: 安装python依赖
-        run: pip install feedparser requests
-      - name: 执行定时简报脚本
+
+      - name: 检查文件是否齐全
+        run: ls -l news_sources.py storage_daily_brief.py
+
+      - name: 执行定时简报
         env:
           BRIEF_PUSHPLUS_TOKEN: ${{ secrets.BRIEF_PUSHPLUS_TOKEN }}
-        run: python storage_daily_brief.py
+        run: python3 storage_daily_brief.py
