@@ -1,31 +1,48 @@
-name: 存储异动提醒 + 收盘简报
+name: 存储异动提醒与收盘简报
+
 on:
   schedule:
-    - cron: '*/10 * * * 1-5' # 工作日每10分钟扫描一次RSS，抓新增新闻
+    # 工作日每 10 分钟扫一次，有新命中新闻才推，没有就静默
+    - cron: '*/10 * * * 1-5'
   workflow_dispatch:
 
+permissions:
+  contents: write      # 需要写权限，才能把 record.txt 提交回仓库
+
+concurrency:
+  group: news-bot
+  cancel-in-progress: false
+
 jobs:
-  bot_job:
+  bot:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: 拉取仓库代码
+      - name: 拉取代码
         uses: actions/checkout@v4
-      - name: 安装依赖
-        run: pip install feedparser requests
-      - name: 运行机器人脚本
+
+      - name: 检查文件是否齐全
+        run: ls -l news_sources.py storage_news_bot.py
+
+      - name: 执行异动监控
         env:
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
           WECOM_WEBHOOK: ${{ secrets.WECOM_WEBHOOK }}
-        run: python storage_news_bot.py
-      - name: 提交新闻记录（保存已推送新闻id，去重）
+        run: python3 storage_news_bot.py
+
+      - name: 提交已推送记录（自动去重）
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           if [ -f record.txt ]; then
             git add record.txt
-            git commit -m "auto update record" || echo "no change"
-            git push
+            if git diff --cached --quiet; then
+              echo "记录无变化，跳过提交"
+            else
+              git commit -m "chore: update record.txt"
+              git pull --rebase --autostash origin ${GITHUB_REF_NAME} || true
+              git push
+            fi
           else
-            echo "record.txt 还不存在，跳过提交"
+            echo "record.txt 不存在，跳过"
           fi
-
