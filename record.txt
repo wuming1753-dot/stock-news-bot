@@ -211,3 +211,5 @@ ithome_https://www.ithome.com/1/038/469.htm
 ithome_https://www.ithome.com/1/038/481.htm
 em103_202612083949905172
 em103_202612083949886224
+ithome_https://www.ithome.com/1/038/514.htm
+ithome_https://www.ithome.com/1/038/499.htm
