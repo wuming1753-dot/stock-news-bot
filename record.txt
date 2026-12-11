@@ -367,3 +367,5 @@ ithome_https://www.ithome.com/1/040/509.htm
 ithome_https://www.ithome.com/1/040/570.htm
 ithome_https://www.ithome.com/1/040/528.htm
 ithome_https://www.ithome.com/1/040/532.htm
+ithome_https://www.ithome.com/1/040/734.htm
+ithome_https://www.ithome.com/1/040/691.htm
