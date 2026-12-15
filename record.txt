@@ -443,3 +443,5 @@ ithome_https://www.ithome.com/1/041/994.htm
 ithome_https://www.ithome.com/1/042/000.htm
 ithome_https://www.ithome.com/1/042/195.htm
 ithome_https://www.ithome.com/1/042/116.htm
+ithome_https://www.ithome.com/1/042/263.htm
+ithome_https://www.ithome.com/1/042/205.htm
