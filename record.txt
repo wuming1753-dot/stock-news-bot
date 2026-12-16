@@ -454,3 +454,5 @@ ithome_https://www.ithome.com/1/042/495.htm
 ithome_https://www.ithome.com/1/042/565.htm
 ithome_https://www.ithome.com/1/042/551.htm
 ithome_https://www.ithome.com/1/042/552.htm
+em102_202612163956720113
+em102_202612163956716363
