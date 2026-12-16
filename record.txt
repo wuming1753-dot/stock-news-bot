@@ -482,3 +482,6 @@ ithome_https://www.ithome.com/1/042/898.htm
 ithome_https://www.ithome.com/1/042/871.htm
 em102_202612163956959154
 em103_202612163956920292
+ithome_https://www.ithome.com/1/043/079.htm
+em102_202612163957008879
+em102_202612163957009153
