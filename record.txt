@@ -558,3 +558,7 @@ em102_202612173957882973
 em103_202612173957824518
 em102_202612173957859198
 ithome_https://www.ithome.com/1/043/368.htm
+em102_202612173957895198
+ithome_https://www.ithome.com/1/043/478.htm
+cnroll_https://www.chinanews.com.cn/gn/2026/12-17/10750359.shtml
+ithome_https://www.ithome.com/1/043/491.htm
