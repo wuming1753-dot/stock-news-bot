@@ -673,3 +673,5 @@ ithome_https://www.ithome.com/1/044/190.htm
 ithome_https://www.ithome.com/1/044/218.htm
 ithome_https://www.ithome.com/1/044/220.htm
 ithome_https://www.ithome.com/1/044/198.htm
+ithome_https://www.ithome.com/1/044/249.htm
+ithome_https://www.ithome.com/1/044/252.htm
