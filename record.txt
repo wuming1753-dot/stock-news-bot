@@ -898,3 +898,6 @@ ithome_https://www.ithome.com/1/047/019.htm
 ithome_https://www.ithome.com/1/047/006.htm
 ithome_https://www.ithome.com/1/047/071.htm
 em102_202612243963575958
+ithome_https://www.ithome.com/1/047/205.htm
+ithome_https://www.ithome.com/1/047/204.htm
+em102_202612243963650928
