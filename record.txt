@@ -1015,3 +1015,7 @@ em103_202612303968405532
 ithome_https://www.ithome.com/1/050/060.htm
 ithome_https://www.ithome.com/1/050/022.htm
 em102_202612313968495740
+em103_202612313969002714
+em102_202612313969009083
+ithome_https://www.ithome.com/1/050/066.htm
+ithome_https://www.ithome.com/1/050/094.htm
